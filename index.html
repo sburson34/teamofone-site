@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team of One</title>
+<meta name="description" content="One person runs the whole software team. Seventeen AI teammates, one decision queue, and every claim backed by evidence.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎛️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --paper: #FBFAF7; --raised: #FFFFFF; --ink: #21252C; --soft: #4E555E; --muted: #79808A;
+    --line: #E4E2DA; --petrol: #14666B; --petrol-soft: #E2EEEE; --amber: #A8741A;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14181D; --raised: #1D2229; --ink: #E9E7E1; --soft: #B9BEC5; --muted: #8B929A;
+      --line: #303740; --petrol: #5FB6B2; --petrol-soft: #1D3436; --amber: #D9A84E;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: "Source Serif 4", Georgia, serif; font-size: 1.06rem; line-height: 1.65;
+  }
+  .wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.4rem; }
+  a { color: var(--petrol); }
+
+  /* hero */
+  header { padding: 5.5rem 0 4rem; text-align: center; }
+  .kicker { font-family: "IBM Plex Mono", monospace; font-size: .74rem; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--petrol); }
+  h1 {
+    font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+    font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1.02; letter-spacing: -.02em;
+    margin: 1rem auto .2rem; max-width: 18ch; text-wrap: balance;
+  }
+  h1 .one { color: var(--petrol); }
+  .sub { font-size: clamp(1.05rem, 2.4vw, 1.3rem); color: var(--soft); max-width: 44ch;
+    margin: 1.1rem auto 0; text-wrap: balance; }
+  .cta-row { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+  .btn {
+    display: inline-block; font-family: "Bricolage Grotesque", sans-serif; font-weight: 600;
+    font-size: .95rem; padding: .7rem 1.4rem; border-radius: 10px; text-decoration: none;
+  }
+  .btn.primary { background: var(--petrol); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--soft); }
+  .btn.ghost:hover { border-color: var(--petrol); color: var(--petrol); }
+  .note { font-family: "IBM Plex Mono", monospace; font-size: .7rem; color: var(--muted); margin-top: .9rem; }
+
+  /* the team strip — the page's one big visual */
+  .team { padding: 1rem 0 0; }
+  .faces { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; max-width: 46rem; margin: 0 auto; }
+  .face {
+    background: var(--raised); border: 1px solid var(--line); border-radius: 12px;
+    padding: .55rem .7rem .5rem; text-align: center; width: 5.4rem;
+  }
+  .face .e { font-size: 1.6rem; display: block; }
+  .face .n { font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; font-size: .78rem; display: block; margin-top: .1rem; }
+  .face .r { font-family: "IBM Plex Mono", monospace; font-size: .55rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .05em; display: block; line-height: 1.3; margin-top: .1rem; }
+  .you {
+    border-style: dashed; border-color: var(--petrol); background: var(--petrol-soft);
+  }
+  .faces-cap { text-align: center; font-size: .85rem; color: var(--muted); margin-top: .9rem; }
+
+  /* sections */
+  section { padding: 3.6rem 0; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; letter-spacing: -.015em;
+    font-size: clamp(1.5rem, 3.6vw, 2.1rem); margin-bottom: .8rem; text-wrap: balance; }
+  .lede { color: var(--soft); max-width: 58ch; }
+
+  .cols { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-top: 1.8rem; }
+  .col h3 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; font-size: 1.02rem; margin-bottom: .3rem; }
+  .col p { font-size: .94rem; color: var(--soft); }
+  .col .tag { font-family: "IBM Plex Mono", monospace; font-size: .66rem; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--petrol); display: block; margin-bottom: .4rem; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1.6rem;
+    font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; font-size: .92rem; }
+  .flow span { background: var(--raised); border: 1px solid var(--line); border-radius: 99px; padding: .4rem .9rem; }
+  .flow em { color: var(--muted); font-style: normal; }
+  .flow .hot { border-color: var(--petrol); color: var(--petrol); }
+
+  blockquote {
+    border-left: 3px solid var(--petrol); background: var(--petrol-soft);
+    border-radius: 0 10px 10px 0; padding: 1rem 1.3rem; margin-top: 1.6rem;
+    font-size: .98rem; color: var(--soft); max-width: 44rem;
+  }
+  blockquote strong { color: var(--ink); }
+
+  ul.rules { list-style: none; margin-top: 1.4rem; display: grid; gap: .8rem; max-width: 46rem; }
+  ul.rules li { padding-left: 1.6rem; position: relative; font-size: .96rem; color: var(--soft); }
+  ul.rules li::before { content: "●"; color: var(--petrol); position: absolute; left: .2rem; font-size: .7rem; top: .35rem; }
+  ul.rules b { color: var(--ink); }
+
+  footer { border-top: 1px solid var(--line); padding: 2.4rem 0 3.2rem; text-align: center;
+    font-size: .85rem; color: var(--muted); }
+  footer .fm { font-family: "IBM Plex Mono", monospace; font-size: .7rem; margin-top: .5rem; }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <span class="kicker">teamof.one</span>
+  <h1>One person.<br>A whole <span class="one">software team.</span></h1>
+  <p class="sub">You're the PM. Seventeen AI teammates do the rest — and every one of them shows their work.</p>
+  <div class="cta-row">
+    <a class="btn primary" href="https://github.com/sburson34/triagentic-releases/releases/latest">Download for Windows</a>
+    <a class="btn ghost" href="#how">How it works</a>
+  </div>
+  <p class="note">runs on your machine · your repos · your Claude subscription</p>
+</header>
+
+<div class="team wrap" aria-label="The team">
+  <div class="faces">
+    <div class="face you"><span class="e">🧑‍💼</span><span class="n">You</span><span class="r">the PM</span></div>
+    <div class="face"><span class="e">📋</span><span class="n">Ria</span><span class="r">require&shy;ments</span></div>
+    <div class="face"><span class="e">📈</span><span class="n">Dana</span><span class="r">analytics</span></div>
+    <div class="face"><span class="e">🔭</span><span class="n">Marco</span><span class="r">research</span></div>
+    <div class="face"><span class="e">🎨</span><span class="n">Iris</span><span class="r">design</span></div>
+    <div class="face"><span class="e">📐</span><span class="n">Sage</span><span class="r">archi&shy;tecture</span></div>
+    <div class="face"><span class="e">🛠️</span><span class="n">Mack</span><span class="r">developer</span></div>
+    <div class="face"><span class="e">🔍</span><span class="n">Rex</span><span class="r">code review</span></div>
+    <div class="face"><span class="e">📱</span><span class="n">Quinn</span><span class="r">manual QA</span></div>
+    <div class="face"><span class="e">🤖</span><span class="n">Otto</span><span class="r">test autom.</span></div>
+    <div class="face"><span class="e">✅</span><span class="n">Vera</span><span class="r">QA lead</span></div>
+    <div class="face"><span class="e">🌙</span><span class="n">Nova</span><span class="r">builds</span></div>
+    <div class="face"><span class="e">🚢</span><span class="n">Marina</span><span class="r">releases</span></div>
+    <div class="face"><span class="e">📟</span><span class="n">Paige</span><span class="r">SRE</span></div>
+    <div class="face"><span class="e">🛡️</span><span class="n">Locke</span><span class="r">security</span></div>
+    <div class="face"><span class="e">💬</span><span class="n">Echo</span><span class="r">support</span></div>
+    <div class="face"><span class="e">📝</span><span class="n">Penn</span><span class="r">docs</span></div>
+    <div class="face"><span class="e">📅</span><span class="n">Robin</span><span class="r">coordination</span></div>
+  </div>
+  <p class="faces-cap">Your team of one — all seventeen of them. Click any teammate in the app to see what they're doing, what's in their inbox, and what they can do next.</p>
+</div>
+
+<section id="how" class="wrap">
+  <h2>The team works in flow.<br>You work from a queue.</h2>
+  <p class="lede">Feedback, crashes, store reviews, and test findings stream in as evidence. The team classifies, plans, fixes, tests, reviews, ships, and watches production — around the clock, including a scheduled night shift on your own hardware. Everything that needs a human lands in one place: <strong>Your Desk</strong>, a decision queue ordered by weight, not recency.</p>
+  <div class="flow">
+    <span>evidence in</span><em>→</em>
+    <span>the team works</span><em>→</em>
+    <span class="hot">decisions to you</span><em>→</em>
+    <span>code ships out</span>
+  </div>
+  <blockquote>
+    <strong>The best sentence in the product is on Your Desk when it's empty:</strong> “Nothing needs you.” The team is working. Go live your life.
+  </blockquote>
+</section>
+
+<section class="wrap">
+  <h2>What the team actually does</h2>
+  <div class="cols">
+    <div class="col"><span class="tag">Build</span><h3>Flag it, and it gets built</h3>
+      <p>Mark feedback “will fix” or an idea “build this” — a developer agent claims it, implements it in your repo, opens the PR, and writes the result back. The queue drains; nothing is done twice.</p></div>
+    <div class="col"><span class="tag">Test</span><h3>Tested like a human would</h3>
+      <p>Agents plan routes from your source and drive the real app — web, mobile, desktop — plus recorded tests, guard tests on every fix, mutation testing, and nightly regression verdicts against pinned baselines.</p></div>
+    <div class="col"><span class="tag">Review</span><h3>No PR goes unseen</h3>
+      <p>Every open PR gets an advisory review against your own coding conventions. Findings only — merging is always your click.</p></div>
+    <div class="col"><span class="tag">Operate</span><h3>A pager, not a dashboard</h3>
+      <p>Deterministic alert rules watch every environment and page you with evidence attached. Incidents are declared by you, never by an automation — and each one shows the deploy that preceded it.</p></div>
+    <div class="col"><span class="tag">Plan</span><h3>A roadmap that won't lie</h3>
+      <p>Milestones show a delivery pace only when there's measured shipping history behind it. No history, no date — scope instead of fiction.</p></div>
+    <div class="col"><span class="tag">Trace</span><h3>One thread through everything</h3>
+      <p>From a user's complaint to the feature, the PR, the review, the guard test, the deploy, and the incident it may have caused — one chain, with every missing link stated.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Honest by design</h2>
+  <p class="lede">AI teams fail when they make things up. This one is built on four rules that hold everywhere:</p>
+  <ul class="rules">
+    <li><b>Agents propose. You decide.</b> No status flips, no merges, no incidents, no shipped code without your click on the decisions that matter.</li>
+    <li><b>Every number is measured or absent.</b> ETAs come from this machine's own history — never invented. A missing denominator renders as “longer than usual,” not a fabricated countdown.</li>
+    <li><b>Evidence over opinion.</b> Findings carry file-and-line locators, screenshots, and stack traces. Deterministic instruments never masquerade as an agent's judgment.</li>
+    <li><b>Absence is evidence.</b> Every considered item gets a row — including the skips — so “why didn't this happen?” always has an answer.</li>
+  </ul>
+</section>
+
+<section class="wrap" style="text-align:center">
+  <h2>Hire your team</h2>
+  <p class="lede" style="margin:0 auto">Windows desktop app. Your repos, your machine, your Claude subscription — nothing leaves home that you didn't send.</p>
+  <div class="cta-row">
+    <a class="btn primary" href="https://github.com/sburson34/triagentic-releases/releases/latest">Download for Windows</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Team of One</div>
+    <div class="fm">one PM (you) · seventeen agents · zero fabricated numbers</div>
+  </div>
+</footer>
+
+</body>
+</html>
